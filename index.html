@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Свадьба Вани и Лены • 15 августа 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf6f0;
+      --dark: #1a1714;
+      --gold: #b8955a;
+      --gold-light: #d4b07a;
+      --muted: #6b5f52;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Desktop: split layout */
+    .hero-left {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--dark);
+      padding: 3rem 4rem;
+      z-index: 1;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      background: var(--dark);
+      clip-path: polygon(0 0, 0% 100%, 100% 100%);
+      z-index: 2;
+    }
+
+    .hero-right {
+      position: relative;
+      width: 55%;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(26,23,20,0.3) 0%, transparent 40%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+    }
+
+    .hero-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-bottom: 2rem;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-names .amp {
+      font-style: normal;
+      color: rgba(255,255,255,0.7);
+      margin: 0 0.1em;
+    }
+
+    .hero-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      margin-top: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .hero-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold-light);
+      margin: 2rem auto;
+      opacity: 0.5;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+      white-space: nowrap;
+    }
+
+    .hero-scroll svg { opacity: 0.4; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* Mobile hero: overlay, text at top */
+    @media (max-width: 768px) {
+      .hero { display: block; }
+
+      .hero-left {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        padding: 3.5rem 2rem 2rem;
+        justify-content: flex-start;
+      }
+
+      .hero-left::after { display: none; }
+
+      .hero-right {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+      }
+
+      .hero-right img {
+        object-position: center 40%;
+        filter: brightness(0.6);
+      }
+
+      .hero-right::after {
+        background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 45%, transparent 100%);
+      }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 1.5rem; }
+    section.hero { padding: 0; }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--dark);
+    }
+
+    .gold-line {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+    }
+
+    /* ── INTRO ── */
+    .intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .intro p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ── PHOTO STRIP ── */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-strip img:hover { transform: scale(1.02); }
+
+    .photo-strip .wide {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+
+    .photo-strip--bottom {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-strip--bottom .strip-wide {
+      grid-column: span 2;
+      aspect-ratio: 16/7;
+      object-position: center 60%;
+    }
+
+    .photo-strip--bottom .strip-tall {
+      aspect-ratio: 3/4;
+    }
+
+    /* ── DETAILS ── */
+    .details {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+    }
+
+    .details .section-title { color: #fff; }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+    }
+
+    @media (max-width: 768px) {
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-item { text-align: center; }
+
+    .detail-icon {
+      display: block;
+      margin: 0 auto 1rem;
+      opacity: 0.6;
+    }
+
+    .detail-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      line-height: 1.4;
+      display: block;
+    }
+
+    .detail-sub {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+      display: block;
+      line-height: 1.6;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      text-align: center;
+      background: #f5ede0;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 3rem);
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .countdown-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .countdown-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.3;
+      align-self: flex-start;
+      padding-top: 0.2rem;
+    }
+
+    /* ── MAP ── */
+    .map-section { text-align: center; }
+
+    .maps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      text-align: left;
+    }
+
+    @media (max-width: 768px) {
+      .maps-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+    }
+
+    .map-block { display: flex; flex-direction: column; }
+
+    .map-block-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.3rem;
+    }
+
+    .map-block-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .map-wrap {
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 320px;
+      border: none;
+      display: block;
+    }
+
+    .map-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    .map-sub {
+      font-size: 0.72rem;
+      color: #bbb;
+      margin-top: 0.3rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── PHOTO FULL ── */
+    .photo-full {
+      padding: 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      max-height: 90vh;
+    }
+
+    .photo-full::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background-image: url('photos/photo2.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(24px) brightness(0.5) saturate(0.3);
+      transform: scale(1.05);
+    }
+
+    .photo-full img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      max-width: 600px;
+      width: 100%;
+      height: auto;
+      max-height: 90vh;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    @media (max-width: 768px) {
+      .photo-full img {
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+      }
+    }
+
+    /* ── RSVP ── */
+    .rsvp-section {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+    }
+
+    .rsvp-section .section-title { color: #fff; }
+
+    .rsvp-form {
+      max-width: 560px;
+      margin: 3rem auto 0;
+      text-align: left;
+    }
+
+    .guest-card {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 2rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .guest-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+    }
+
+    .guest-card-num {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .guest-remove {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.25);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .guest-remove:hover { color: rgba(255,255,255,0.7); }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .form-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      padding: 0.5rem 0;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input::placeholder {
+      color: rgba(255,255,255,0.25);
+      font-style: italic;
+    }
+
+    .form-input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .radio-card {
+      flex: 1;
+      min-width: 120px;
+      position: relative;
+    }
+
+    .radio-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-card label {
+      display: block;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+      line-height: 1.4;
+    }
+
+    .radio-card label .radio-icon {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .radio-card input[type="radio"]:checked + label {
+      border-color: var(--gold);
+      color: #fff;
+      background: rgba(184,149,90,0.1);
+    }
+
+    .form-dish-group {
+      transition: opacity 0.3s, max-height 0.4s;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+    }
+
+    .form-dish-group.visible {
+      max-height: 300px;
+      opacity: 1;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-add-guest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.45);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-add-guest:hover {
+      border-color: rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.75);
+    }
+
+    .form-submit {
+      display: block;
+      width: 100%;
+      padding: 1rem 2rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .form-submit:hover:not(:disabled) {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .form-success .success-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-success p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer .footer-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .photo-strip { grid-template-columns: repeat(2, 1fr); }
+      .photo-strip .wide { grid-column: span 2; aspect-ratio: 4/3; }
+      .details-grid { gap: 2rem; }
+      .countdown-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-content">
+        <p class="hero-tag">Приглашение на свадьбу</p>
+        <h1 class="hero-names">
+          Иван<span class="amp">&</span>Елена
+        </h1>
+        <div class="hero-divider"></div>
+        <p class="hero-date">15.08.2026</p>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="photos/photo1.jpg" alt="Ваня и Лена" />
+    </div>
+    <div class="hero-scroll">
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 0v20M1 13l7 7 7-7" stroke="#fff" stroke-width="1.2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section>
+    <div class="intro">
+      <span class="section-label">Дорогие друзья</span>
+      <p>
+        Мы рады пригласить вас разделить с нами один из самых счастливых дней в нашей жизни — день, когда мы станем семьёй.
+      </p>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP 1 -->
+  <div class="photo-strip">
+    <img src="photos/photo5.jpg" alt="" />
+    <img src="photos/photo6.jpg" alt="" />
+    <img src="photos/photo3.jpg" alt="" />
+    <img src="photos/photo7.jpg" alt="" />
+  </div>
+
+  <!-- DETAILS -->
+  <section class="details">
+    <span class="section-label" style="color: var(--gold);">Программа</span>
+    <h2 class="section-title">Детали торжества</h2>
+    <div class="details-grid">
+      <div class="detail-item">
+        <svg class="detail-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span class="detail-label">Дата</span>
+        <span class="detail-value">15 августа<br>2026</span>
+        <span class="detail-sub">суббота</span>
+      </div>
+      <div class="detail-item">
+        <svg class="detail-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span class="detail-label">Начало регистрации</span>
+        <span class="detail-value">15:15</span>
+        <span class="detail-sub">просим не опаздывать</span>
+      </div>
+      <div class="detail-item">
+        <svg class="detail-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.2">
+          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span class="detail-label">Место</span>
+        <span class="detail-value">Кутузовский Дворец<br>бракосочетания</span>
+        <span class="detail-sub">Кутузовский просп., 23, к. 1<br>Москва</span>
+      </div>
+      <div class="detail-item">
+        <svg class="detail-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.2">
+          <path d="M8 22h8M12 22v-6M6 2l2 8a4 4 0 0 0 8 0l2-8H6z"/>
+        </svg>
+        <span class="detail-label">Банкет</span>
+        <span class="detail-value">17:00<br>Ресторан «Альма»</span>
+        <span class="detail-sub">Раменский бульвар, 1<br>Москва</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <span class="section-label">До свадьбы осталось</span>
+    <h2 class="section-title">Считаем дни</h2>
+    <div class="countdown" id="countdown">
+      <div class="countdown-unit"><span class="countdown-num" id="cd-days">—</span><span class="countdown-label">дней</span></div>
+      <span class="countdown-sep">·</span>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-hours">—</span><span class="countdown-label">часов</span></div>
+      <span class="countdown-sep">·</span>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-min">—</span><span class="countdown-label">минут</span></div>
+      <span class="countdown-sep">·</span>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-sec">—</span><span class="countdown-label">секунд</span></div>
+    </div>
+  </section>
+
+  <!-- PHOTO FULL -->
+  <div class="photo-full">
+    <img src="photos/photo2.jpg" alt="Ваня и Лена" />
+  </div>
+
+  <!-- MAP -->
+  <section class="map-section">
+    <span class="section-label">Как добраться</span>
+    <h2 class="section-title">Адреса</h2>
+    <div class="maps-grid">
+      <div class="map-block">
+        <p class="map-block-time">15:15</p>
+        <p class="map-block-title">Кутузовский Дворец бракосочетания</p>
+        <div class="map-wrap">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=37.553200%2C55.737500&z=16&pt=37.553200%2C55.737500,pm2rdm"
+            allowfullscreen
+            loading="lazy"
+            title="Кутузовский Дворец бракосочетания"
+          ></iframe>
+        </div>
+        <p class="map-address">Кутузовский просп., 23, к. 1</p>
+        <p class="map-sub">Метро «Кутузовская» · 5 минут пешком</p>
+      </div>
+      <div class="map-block">
+        <p class="map-block-time">17:00</p>
+        <p class="map-block-title">Ресторан «Альма»</p>
+        <div class="map-wrap">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=37.593000%2C55.730000&z=16&pt=37.593000%2C55.730000,pm2rdm"
+            allowfullscreen
+            loading="lazy"
+            title="Ресторан Альма"
+          ></iframe>
+        </div>
+        <p class="map-address">Раменский бульвар, 1</p>
+        <p class="map-sub">Банкет</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP 2 -->
+  <div class="photo-strip photo-strip--bottom" style="margin-bottom: 0;">
+    <img src="photos/photo8.jpg" alt="" class="strip-wide" />
+    <img src="photos/photo9.jpg" alt="" class="strip-tall" />
+    <img src="photos/photo10.jpg" alt="" class="strip-tall" />
+  </div>
+
+  <!-- RSVP -->
+  <section class="rsvp-section">
+    <span class="section-label" style="color: var(--gold);">Подтверждение</span>
+    <h2 class="section-title">Пожалуйста, заполните форму, чтобы подтвердить присутствие.</h2>
+
+    <div class="rsvp-form" id="rsvp-form-wrap">
+      <form id="rsvp-form" novalidate>
+        <div id="guests-list"></div>
+
+        <button class="btn-add-guest" type="button" id="btn-add-guest">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          Добавить гостя
+        </button>
+
+        <button class="form-submit" type="submit" id="rsvp-submit">Отправить ответ</button>
+      </form>
+
+      <div class="form-success" id="rsvp-success">
+        <div class="success-icon">🤍</div>
+        <p id="success-text">Спасибо! Ждём вас на свадьбе.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-names">Иван & Елена</p>
+    <p>15 августа 2026 · Москва</p>
+  </footer>
+
+  <script>
+    const wedding = new Date('2026-08-15T15:15:00');
+
+    function tick() {
+      const now = new Date();
+      const diff = wedding - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<p style="font-family:Cormorant Garamond,serif;font-size:2rem;font-style:italic;color:var(--gold)">Сегодня!</p>';
+        return;
+      }
+      const d = Math.floor(diff / 864e5);
+      const h = Math.floor((diff % 864e5) / 36e5);
+      const m = Math.floor((diff % 36e5) / 6e4);
+      const s = Math.floor((diff % 6e4) / 1e3);
+
+      document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-min').textContent   = String(m).padStart(2,'0');
+      document.getElementById('cd-sec').textContent   = String(s).padStart(2,'0');
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    // ── RSVP FORM ──
+    // Замените значения ниже на свои:
+    const TG_TOKEN   = '8931917032:AAHPaE2P_RBMJQBQq5pBqSW6DhFjejgq3sE';   // от @BotFather
+    const TG_CHAT_ID = '842913716';
+
+    let guestCount = 0;
+
+    function createGuestCard() {
+      guestCount++;
+      const id = guestCount;
+      const card = document.createElement('div');
+      card.className = 'guest-card';
+      card.dataset.id = id;
+
+      card.innerHTML = `
+        <div class="guest-card-header">
+          <span class="guest-card-num">Гость ${id}</span>
+          ${id > 1 ? `<button class="guest-remove" type="button" aria-label="Удалить">✕</button>` : ''}
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="name-${id}">Имя</label>
+          <input class="form-input" type="text" id="name-${id}" placeholder="Иван Иванов" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <span class="form-label">Смогу ли быть на свадьбе</span>
+          <div class="radio-group">
+            <div class="radio-card">
+              <input type="radio" id="attend-yes-${id}" name="attend-${id}" value="yes" />
+              <label for="attend-yes-${id}"><span class="radio-icon">✓</span>Буду!</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" id="attend-no-${id}" name="attend-${id}" value="no" />
+              <label for="attend-no-${id}"><span class="radio-icon">✗</span>Не смогу</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group form-dish-group" id="dish-group-${id}">
+          <span class="form-label">Выбор блюда</span>
+          <div class="radio-group">
+            <div class="radio-card">
+              <input type="radio" id="dish-meat-${id}" name="dish-${id}" value="Мясо" />
+              <label for="dish-meat-${id}"><span class="radio-icon">🥩</span>Мясо</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" id="dish-fish-${id}" name="dish-${id}" value="Рыба" />
+              <label for="dish-fish-${id}"><span class="radio-icon">🐟</span>Рыба</label>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const dishGroup = card.querySelector(`#dish-group-${id}`);
+      card.querySelectorAll(`input[name="attend-${id}"]`).forEach(r => {
+        r.addEventListener('change', () => {
+          if (r.value === 'yes') {
+            dishGroup.classList.add('visible');
+          } else {
+            dishGroup.classList.remove('visible');
+            card.querySelectorAll(`input[name="dish-${id}"]`).forEach(d => d.checked = false);
+          }
+        });
+      });
+
+      const removeBtn = card.querySelector('.guest-remove');
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          card.remove();
+          renumberCards();
+        });
+      }
+
+      return card;
+    }
+
+    function renumberCards() {
+      document.querySelectorAll('.guest-card').forEach((card, i) => {
+        card.querySelector('.guest-card-num').textContent = `Гость ${i + 1}`;
+      });
+    }
+
+    function addGuest() {
+      const card = createGuestCard();
+      document.getElementById('guests-list').appendChild(card);
+    }
+
+    addGuest();
+    document.getElementById('btn-add-guest').addEventListener('click', addGuest);
+
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const cards = document.querySelectorAll('.guest-card');
+      const guests = [];
+
+      for (const card of cards) {
+        const id      = card.dataset.id;
+        const name    = card.querySelector(`#name-${id}`).value.trim();
+        const attend  = card.querySelector(`input[name="attend-${id}"]:checked`);
+        const dish    = card.querySelector(`input[name="dish-${id}"]:checked`);
+
+        if (!name) { alert('Пожалуйста, введите имя для каждого гостя'); return; }
+        if (!attend) { alert(`Пожалуйста, укажите присутствие для гостя: ${name || id}`); return; }
+        if (attend.value === 'yes' && !dish) { alert(`Пожалуйста, выберите блюдо для гостя: ${name}`); return; }
+
+        guests.push({ name, attending: attend.value === 'yes', dish: dish ? dish.value : null });
+      }
+
+      const lines = guests.map((g, i) => {
+        const prefix = `${i + 1}. <b>${g.name}</b>`;
+        const status = g.attending ? '✅ Придёт' : '❌ Не сможет';
+        const dishLine = g.attending ? ` · 🍽 ${g.dish}` : '';
+        return `${prefix} — ${status}${dishLine}`;
+      });
+
+      const text = `🎊 <b>Ответы на приглашение</b>\n\n${lines.join('\n')}`;
+
+      const btn = document.getElementById('rsvp-submit');
+      btn.disabled = true;
+      btn.textContent = 'Отправляем...';
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: 'HTML' })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.description);
+
+        document.getElementById('rsvp-form').style.display = 'none';
+        const successEl = document.getElementById('rsvp-success');
+        successEl.style.display = 'block';
+        const anyAttending = guests.some(g => g.attending);
+        document.getElementById('success-text').textContent = anyAttending
+          ? 'Спасибо! Ждём вас на нашей свадьбе.'
+          : 'Спасибо, что сообщили. Будем скучать!';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Отправить ответ';
+        alert('Что-то пошло не так. Попробуйте ещё раз.');
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
