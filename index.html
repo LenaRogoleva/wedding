@@ -834,7 +834,7 @@
         <p class="map-block-title">Кутузовский Дворец бракосочетания</p>
         <div class="map-wrap">
           <iframe
-            src="https://yandex.ru/map-widget/v1/?ll=37.553200%2C55.737500&z=16&pt=37.553200%2C55.737500,pm2rdm"
+            src="https://yandex.ru/map-widget/v1/?ll=37.548274%2C55.744508&z=16&pt=37.548274%2C55.744508,pm2rdm"
             allowfullscreen
             loading="lazy"
             title="Кутузовский Дворец бракосочетания"
@@ -848,7 +848,7 @@
         <p class="map-block-title">Ресторан «Альма»</p>
         <div class="map-wrap">
           <iframe
-            src="https://yandex.ru/map-widget/v1/?ll=37.593000%2C55.730000&z=16&pt=37.593000%2C55.730000,pm2rdm"
+            src="https://yandex.ru/map-widget/v1/?ll=37.516467%2C55.692084&z=16&pt=37.516467%2C55.692084,pm2rdm"
             allowfullscreen
             loading="lazy"
             title="Ресторан Альма"
@@ -929,6 +929,7 @@
     // Замените значения ниже на свои:
     const TG_TOKEN   = '8931917032:AAHPaE2P_RBMJQBQq5pBqSW6DhFjejgq3sE';   // от @BotFather
     const TG_CHAT_ID = '842913716';
+    const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwSJZTYovBQuNfZjGaZG52wQjhA8qb7o-bx1VS-l_0MZs2burju11j6MiFGvuhGthB3uA/exec';
 
     let guestCount = 0;
 
@@ -1045,14 +1046,21 @@
       btn.disabled = true;
       btn.textContent = 'Отправляем...';
 
+      // Telegram отправляется параллельно и молча — ошибка здесь не должна мешать гостю
+      fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: 'HTML' })
+      }).catch(err => console.error('Telegram notify failed:', err));
+
       try {
-        const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+        const res = await fetch(SHEETS_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: 'HTML' })
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ guests })
         });
         const json = await res.json();
-        if (!json.ok) throw new Error(json.description);
+        if (!json.ok) throw new Error('Sheets error');
 
         document.getElementById('rsvp-form').style.display = 'none';
         const successEl = document.getElementById('rsvp-success');
